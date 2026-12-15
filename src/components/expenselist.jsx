@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ExpenseCard from "./expensecard";
 import UserConfirmationModel from "../hooks/useConfirmmodel";
 import EmptyState from "./emptystate";
@@ -20,18 +20,18 @@ function ExpenseList({
   apiError,
   isUpdating,
   deletingExpenseId,
+  defualtCategories,
 }) {
-  const { selectedExpenseId, openModal, closeModal } = UserConfirmationModel();
-  const categories = [
-    "All",
-    "Food",
-    "Transport",
-    "Utilities",
-    "Entertainment",
-    "Other",
-  ];
-
   const [currentPage, setCurrentPage] = useState(1);
+  const { selectedExpenseId, openModal, closeModal } = UserConfirmationModel();
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery]);
+
+  const categories = ["All", ...defualtCategories.map((cat) => cat.name)];
+
+ 
 
   const perPage = 10;
 
@@ -72,7 +72,7 @@ function ExpenseList({
 
       {!isLoading && apiError && <p className="error">{apiError}</p>}
 
-      {!isLoading && !apiError &&  expenses.length > 1 && (
+      {!isLoading && !apiError && expenses.length > 1 && (
         <div className="sort-container">
           <label htmlFor="sort">Sort by</label>
 
@@ -136,7 +136,7 @@ function ExpenseList({
         })}
       </ul>
 
-      {!isLoading && !apiError && expenses.length > 0 &&(
+      {!isLoading && !apiError && expenses.length > 0 && (
         <div className="pagination">
           <button onClick={handlePrev} disabled={currentPage === 1}>
             Prev

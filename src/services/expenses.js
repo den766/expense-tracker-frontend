@@ -1,10 +1,8 @@
-const APIlink = "https://expense-tracker-backend-n3ce.onrender.com";
+import { API_URL } from "./api.js";
 
-// const APITestLink = "http://localhost:5000";
-// console.log(APITestLink);
 
 export async function getExpenses() {
-  const response = await fetch(`${APIlink}/api/expenses`);
+  const response = await fetch(`${API_URL}/api/expenses`);
 
   if (!response.ok) {
     throw new Error("Failed to fetch expenses");
@@ -16,7 +14,7 @@ export async function getExpenses() {
 }
 
 export async function createExpenses(expense) {
-  const response = await fetch(`${APIlink}/api/expenses`, {
+  const response = await fetch(`${API_URL}/api/expenses`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -32,7 +30,7 @@ export async function createExpenses(expense) {
 }
 
 export async function deleteExpenseBackEnd(id) {
-  const response = await fetch(`${APIlink}/api/expenses/${id}`, {
+  const response = await fetch(`${API_URL}/api/expenses/${id}`, {
     method: "DELETE",
   });
 
@@ -42,7 +40,7 @@ export async function deleteExpenseBackEnd(id) {
 }
 
 export async function updateExpenseBackend(id, editedExpenses) {
-  const response = await fetch(`${APIlink}/api/expenses/${id}`, {
+  const response = await fetch(`${API_URL}/api/expenses/${id}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",

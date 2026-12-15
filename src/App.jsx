@@ -20,8 +20,10 @@ import {
   deleteExpenseBackEnd,
   updateExpenseBackend,
 } from "./services/expenses";
+import { getCategory } from "./services/categories";
 function App() {
   const [expenses, setExpenses] = useState([]);
+  const [defualtCategories, setDefualtCategories] = useState([]);
   const [editingId, setEditingId] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortOrderValue, setSortOrderValue] = useState("none");
@@ -55,6 +57,23 @@ function App() {
 
     loadNewExpenses();
   }, []);
+
+  useEffect(() => {
+    async function loadDefualtCategories() {
+      try {
+        const data = await getCategory();
+        
+        setDefualtCategories(data);
+        setApiError(null);
+      } catch (error) {
+        setApiError(error.message);
+      }
+    }
+
+    loadDefualtCategories();
+  }, []);
+
+ 
 
   async function HandleSubmit(title, amount, category) {
     try {
@@ -160,9 +179,9 @@ function App() {
       toast("Expense Updated");
     } catch (error) {
       setApiError(error.message);
-    }{
-
-       setIsUpdating(false);
+    }
+    {
+      setIsUpdating(false);
     }
   }
 
@@ -331,6 +350,7 @@ function App() {
                 />
                 <ExpenseList
                   expenses={sortExpenses}
+                  defualtCategories={defualtCategories}
                   searchQuery={searchQuery}
                   selectedCategory={selectedCategory}
                   setSelectedCategory={setSelectedCategory}
